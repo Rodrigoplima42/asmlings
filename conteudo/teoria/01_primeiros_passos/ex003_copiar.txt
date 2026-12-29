@@ -1,0 +1,21 @@
+Copiar, e não mover
+
+O nome mov vem de "mover", mas engana: a origem continua com o valor dela.
+
+    mov r8, 10     ; r8 = 10
+    mov r9, r8     ; r9 = 10, r8 = 10
+
+Há dois jeitos de escrever Assembly para este processador. O do NASM, com o
+destino primeiro, é o da Intel, que fez o processador. O outro, chamado
+AT&T, põe o destino no fim e enche tudo de símbolos:
+
+    // do jeito da Intel:   mov r9, r8
+    // do jeito da AT&T:    movq %r8, %r9
+
+Os dois viram exatamente os mesmos bytes. Se um exemplo da internet tiver %
+antes dos nomes, é o segundo, e a ordem está trocada.
+
+Não dá para trocar o valor de dois registradores com dois mov: o primeiro
+apaga o que o segundo iria copiar. É preciso um terceiro lugar.
+
+Onde se erra: ler mov a, b como "leve a para b". Leia como "a recebe b".

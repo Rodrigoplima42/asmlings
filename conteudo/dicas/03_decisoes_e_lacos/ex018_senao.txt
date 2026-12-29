@@ -1,0 +1,5 @@
+Aperte x: as duas linhas que mudam o rbx são executadas.
+~
+O salto precisa acontecer sempre, sem condição nenhuma.
+~
+A linha é jmp .pronto

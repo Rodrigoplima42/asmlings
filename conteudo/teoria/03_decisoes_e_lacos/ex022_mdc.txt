@@ -1,0 +1,25 @@
+Por que funciona
+
+Se um número divide 48 e 36, ele também divide o que sobra de um pelo outro.
+Então dá para trocar o par por um menor, sem mudar a resposta:
+
+    //  rax   rbx   resto
+    //   48    36      12
+    //   36    12       0
+    //   12     0          acabou
+
+Quando o resto chega a zero, o último divisor é a resposta. Mesmo com
+números de 20 algarismos, bastam menos de 100 voltas. É usado até hoje,
+dentro da criptografia que protege os sites.
+
+Este laço junta quase tudo o que você viu até aqui: contas, comparação, dois
+saltos e quatro registradores, cada um com um papel.
+
+Ao escrever um assim, ajuda fazer antes uma tabela como a de cima, com uma
+linha por volta. Depois, a tecla x mostra se o programa fez igual.
+
+Um caso que costuma derrubar programas aqui já está coberto: se o rbx
+começar em zero, o laço nem começa, e não há divisão por zero.
+
+Onde se erra: pensar só no caminho em que tudo dá certo. Antes de cada div,
+pergunte se o divisor pode ser zero.

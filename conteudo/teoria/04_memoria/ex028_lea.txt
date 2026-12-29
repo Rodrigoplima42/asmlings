@@ -1,0 +1,27 @@
+O endereço, e não o valor
+
+O nome é de load effective address, "carregue o endereço calculado". É a
+única instrução em que os colchetes não vão à memória.
+
+    section .data
+        lista dq 10, 20, 30
+    section .text
+        lea rsi, [lista + 8]
+        mov rax, [rsi]            ; rax = 20
+        add rsi, 8
+        mov rax, [rsi]            ; rax = 30
+
+Com o endereço em um registrador, dá para andar pela lista somando 8 a cada
+volta. É o jeito que mais se vê nos programas prontos.
+
+Como o lea só faz contas, ele também serve para contas que não têm nada a
+ver com endereços. Em uma instrução, soma e multiplica, e ainda guarda em
+outro lugar:
+
+    mov rax, 5
+    lea rbx, [rax + rax*2 + 1]    ; rbx = 16, rax = 5
+
+Os compiladores usam muito esse truque. Além disso, o lea não muda as flags.
+
+Onde se erra: ler um lea no código dos outros e procurar o que há naquele
+endereço. Muitas vezes não há endereço nenhum, é só uma soma.

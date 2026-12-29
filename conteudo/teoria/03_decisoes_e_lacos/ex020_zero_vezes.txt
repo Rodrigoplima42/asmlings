@@ -1,0 +1,31 @@
+Conferir no fim ou no começo
+
+O laço que confere no fim faz pelo menos uma volta. É o do-while de outras
+linguagens. O que confere no começo pode não fazer nenhuma, como o while e o
+for.
+
+    // .volta:
+    //     cmp rcx, 0
+    //     je .pronto
+    //     ...
+    //     dec rcx
+    //     jmp .volta
+    // .pronto:
+
+Este tem dois saltos por volta. Por isso é comum fazer como neste exercício:
+conferir uma vez antes de entrar, e depois só no fim de cada volta. Os
+compiladores fazem assim.
+
+Para comparar com zero, você vai ver muito esta forma:
+
+    mov rcx, 0
+    test rcx, rcx
+    jz .vazio        ; salta
+    mov rcx, 9
+    .vazio:
+
+O test é um and que joga fora o resultado. Um número com ele mesmo só dá
+zero se ele for zero, e a instrução é mais curta que o cmp.
+
+Onde se erra: achar que o caso vazio não acontece. Um arquivo sem linhas,
+uma lista sem itens e um texto sem letras aparecem todo dia.

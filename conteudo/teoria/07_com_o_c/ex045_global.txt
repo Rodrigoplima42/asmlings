@@ -1,0 +1,25 @@
+Duas linguagens, um programa
+
+Cada arquivo é transformado sozinho em um pedaço de código de máquina, com
+uma lista de nomes. Quem junta os pedaços é o ligador, que troca cada nome
+pelo endereço dele. Àquela altura, já não dá para saber em que linguagem
+cada um foi escrito.
+
+    $ nasm -f elf64 conta.asm
+    $ gcc programa.c conta.o -o programa
+
+O global põe o nome nessa lista. Sem ele, o nome só vale dentro do arquivo,
+o que é bom para as funções que ninguém de fora deve usar.
+
+Aqui não há _start. Quem o oferece é o próprio C: ele prepara a biblioteca,
+chama o main e, na volta, encerra o programa.
+
+Nada confere se os dois lados combinam. O C acredita na linha que declara a
+função. Se ela disser que são três números, e a função esperar dois, o
+programa roda assim mesmo e dá um resultado qualquer.
+
+É assim que se fazem as partes mais pesadas de vídeo, criptografia e jogos:
+o programa em C, C++ ou Rust, e poucas funções em Assembly.
+
+Onde se erra: um int do C tem 32 bits. Se a função receber um, só o edi
+vale, e a metade de cima do rdi pode ter lixo.

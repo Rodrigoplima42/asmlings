@@ -1,0 +1,26 @@
+Um acordo entre desconhecidos
+
+Esta combinação tem nome: System V ABI. O processador não a exige. Mas o C,
+o Rust, o Go e as bibliotecas do sistema a seguem, e é por isso que código
+feito em uma linguagem pode chamar o de outra.
+
+    // f(1, 2, 3)    mov rdi, 1
+    //               mov rsi, 2
+    //               mov rdx, 3
+    //               call f
+
+A partir do sétimo valor, eles vão na pilha. O Windows usa outros
+registradores: rcx, rdx, r8 e r9.
+
+As chamadas ao Linux são quase iguais. O número vai no rax, e os dados, no
+rdi, rsi e rdx, como você já faz para escrever na tela. A diferença é o
+quarto, que vai no r10 no lugar do rcx.
+
+Guardar a ordem ajuda a ler código dos outros. Ao ver um call, olhe as
+linhas acima dele e procure quem mexeu no rdi e no rsi.
+
+Um comentário antes da função, dizendo o que ela recebe e devolve, vale
+muito aqui. Não há nada no código que diga isso.
+
+Onde se erra: montar um argumento e, ao preparar o seguinte, estragar o
+primeiro. Quando a ordem aperta, guarde um deles na pilha.

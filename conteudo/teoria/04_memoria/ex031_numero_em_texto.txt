@@ -1,0 +1,28 @@
+O que todo print faz
+
+Mostrar um número é uma das coisas mais simples nas outras linguagens, e uma
+das que mais trabalho escondem. Por baixo, é sempre esta conta:
+
+    //  2026 / 10 = 202   resto 6
+    //   202 / 10 =  20   resto 2
+    //    20 / 10 =   2   resto 0
+    //     2 / 10 =   0   resto 2
+
+Os algarismos saem do último para o primeiro. Por isso o programa começa no
+fim do lugar reservado e anda para trás. Vinte bytes bastam para qualquer
+número de 64 bits.
+
+O caminho contrário, de texto para número, multiplica por 10 e soma:
+
+    mov rax, 4
+    imul rax, 10
+    add rax, 2       ; rax = 42
+
+Para outra base, basta trocar o 10. Com 2, sai em binário.
+
+O laço confere no fim, e não no começo. É de propósito: assim, o número 0
+também mostra um algarismo.
+
+Onde se erra: usar o rdx de um jeito que o div apaga. Ele é o resto, a parte
+de cima do número dividido e também o tamanho no syscall, tudo no mesmo
+programa.

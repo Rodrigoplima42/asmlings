@@ -1,0 +1,27 @@
+Os buracos entre os dados
+
+    //  byte    0    1  2  3    4  5  6  7    8 ... 15
+    //         tipo  (vazio)      preco        estoque
+
+Um número em um endereço múltiplo do tamanho dele é lido de uma vez só. O C
+prefere gastar uns bytes a perder tempo, e chama isso de alinhamento.
+
+Para a struct inteira valer em uma lista, uma depois da outra, o tamanho
+total também é arredondado. Com um char no fim, sobrariam 7 bytes vazios.
+
+A ordem dos dados muda o tamanho. Um char, um long e outro char ocupam 24
+bytes. Com o long primeiro, ocupam 16.
+
+No Assembly não existem nomes para as partes: sobram as distâncias. Quem
+olha o código de um programa pronto deduz a struct por elas. Um acesso a
+[rdi + 8] em várias funções diz que ali há um dado.
+
+O NASM deixa dar nomes, com o equ do exercício 6. Fica bem mais legível:
+
+    PRECO equ 4
+    ESTOQUE equ 8
+        mov rax, PRECO + ESTOQUE     ; rax = 12
+
+Onde se erra: o preco é um int, com sinal e 4 bytes. O movsxd o leva para 64
+bits repetindo o sinal. Com um mov comum de 8 bytes, viria metade do estoque
+junto.

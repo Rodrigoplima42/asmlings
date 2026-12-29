@@ -1,0 +1,6 @@
+São três linhas: um salto com condição, uma soma e um salto sem condição.
+~
+O salto que sai do laço vem logo depois do cmp. Se vier depois da soma, ela
+muda as flags.
+~
+As linhas são je fim, inc rbx e jmp .volta

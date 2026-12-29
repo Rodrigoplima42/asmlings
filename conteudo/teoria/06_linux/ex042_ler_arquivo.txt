@@ -1,0 +1,25 @@
+O Linux lembra onde você parou
+
+Ao abrir um arquivo, o programa recebe um número: em geral 3, porque 0, 1 e
+2 já são o teclado, a tela e a saída de erros. O Linux guarda, para cada um,
+a posição em que a leitura está. Por isso o segundo pedaço continua de onde
+o primeiro parou.
+
+    // abrir     rax = 2    rdi = nome      rsi = modo
+    // ler       rax = 0    rdi = número    rsi = lugar    rdx = limite
+    // fechar    rax = 3    rdi = número
+
+O último pedaço quase sempre vem menor que o limite, e a leitura seguinte
+devolve 0. É esse 0 que diz que acabou, e não o pedaço menor: do teclado ou
+da rede, um pedaço pode vir pequeno e ainda haver mais.
+
+Aqui os pedaços têm 16 bytes para você ver o laço funcionando. Um programa
+de verdade usa uns 64 mil, porque cada syscall custa caro: são centenas de
+instruções só para entrar no Linux e voltar.
+
+O corte pode cair no meio de uma letra com acento, que tem dois bytes. Para
+copiar, não faz diferença, porque a tela recebe os dois em seguida.
+
+Onde se erra: usar um resultado negativo como quantidade. Se a leitura
+falhar, este laço não percebe. Um programa completo também sairia quando o
+rax fosse menor que 0.

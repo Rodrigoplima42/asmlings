@@ -1,0 +1,3 @@
+O começo da função tirou 16 do rsp. No fim, ele precisa voltar ao que era.
+~
+A linha é add rsp, 16

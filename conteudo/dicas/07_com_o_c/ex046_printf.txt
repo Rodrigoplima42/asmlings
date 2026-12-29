@@ -1,0 +1,3 @@
+É como reservar lugar para uma variável, no exercício 37, mas de 8 bytes.
+~
+A linha é sub rsp, 8

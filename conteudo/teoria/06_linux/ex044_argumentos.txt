@@ -1,0 +1,28 @@
+Uma lista de endereços
+
+Cada palavra é um texto terminado em zero, em algum lugar da memória, e o
+que há na pilha são os endereços delas. Depois do último vem um 0, que marca
+o fim da lista.
+
+    //  [rsp]          2
+    //  [rsp + 8]      → "./ola", 0
+    //  [rsp + 16]     → "Maria", 0
+    //  [rsp + 24]     0
+    //  [rsp + 32]     → "HOME=/home/ana", 0
+    //  ...
+
+Depois do zero, vêm as variáveis de ambiente, como HOME e PATH, também como
+endereços. Quem monta tudo isso é o Linux, antes da primeira instrução.
+
+É de onde saem o argc e o argv do C, e o sys.argv do Python.
+
+Tudo chega como texto. Em repetir 3, o 3 é o byte 51, e para fazer contas é
+preciso transformá-lo em número.
+
+Quem separa a linha em palavras não é o Linux nem o programa: é o shell, que
+você vai construir na última parte do curso.
+
+Onde se erra: ler do rsp depois de um push ou dentro de uma função. O topo
+já é outro. Pegue o que precisa logo no começo, ou guarde o rsp em outro
+registrador. E confira a quantidade antes: sem nenhuma palavra, o endereço
+em [rsp + 16] é 0.

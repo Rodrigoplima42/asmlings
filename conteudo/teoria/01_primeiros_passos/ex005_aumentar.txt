@@ -1,0 +1,24 @@
+Preencher com o quê?
+
+Ao passar de 8 para 64 bits, aparecem 56 bits novos. O movzx (move with zero
+extend) põe zeros neles. Existe também o movsx (sign extend), que repete o
+bit do sinal.
+
+Faz diferença quando o número pode ser negativo. O byte 0xFF é 255 para quem
+não usa sinal, e -1 para quem usa:
+
+    mov al, 0xFF
+    movzx rbx, al     ; rbx = 255
+    movsx rcx, al     ; rcx = -1
+
+O processador não sabe qual dos dois você quis dizer. Os bits são os mesmos,
+e quem escolhe a leitura é a instrução.
+
+De 32 para 64 bits, o movzx não existe, porque não precisa: um mov para o
+eax já zera a metade de cima do rax. Com sinal, a instrução se chama movsxd.
+
+Para o caminho contrário, de grande para pequeno, basta usar o nome do
+pedaço: mov cl, bl copia só os 8 bits do fim.
+
+Onde se erra: copiar só para o cl, sem limpar o resto do rcx. Funciona até o
+dia em que havia outra coisa ali.

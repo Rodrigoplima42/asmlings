@@ -1,0 +1,7 @@
+O rbx guarda o endereço da lista. O nome do programa é o que está na
+primeira posição dela.
+~
+O rdi e o rdx precisam de colchetes, porque o que se quer é o que está
+guardado. O rsi recebe o próprio endereço da lista.
+~
+As linhas são mov rdi, [rbx], mov rsi, rbx e mov rdx, [ambiente]

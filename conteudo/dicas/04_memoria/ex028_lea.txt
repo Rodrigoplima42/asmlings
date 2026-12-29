@@ -1,0 +1,3 @@
+O programa tentou usar o 30 como se fosse um endereço.
+~
+Troque só a instrução: lea no lugar de mov.

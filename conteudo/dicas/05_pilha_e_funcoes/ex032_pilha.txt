@@ -1,0 +1,4 @@
+Depois dos dois push, o que está em cima é o valor que era do rcx. Quem deve
+ficar com ele?
+~
+Troque as duas linhas de pop de lugar.

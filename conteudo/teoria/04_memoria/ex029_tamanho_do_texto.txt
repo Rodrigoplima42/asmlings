@@ -1,0 +1,29 @@
+Dois jeitos de guardar um texto
+
+Com o zero no fim, basta o endereço do começo. É o que o C faz, e o Linux,
+que foi escrito em C, espera assim os nomes de arquivos. O preço é ter de
+andar pelo texto inteiro para saber o tamanho.
+
+O outro jeito é guardar o tamanho junto, como fazem Rust, Go, Java e Python.
+A resposta é imediata, e o texto pode ter um zero no meio.
+
+O zero marca o fim, mas não conta como letra. Este é o byte 0, e não o
+caractere '0':
+
+    mov al, '0'      ; al = 48
+
+O byte dentro da comparação é necessário. Sem ele, não há como saber quantos
+bytes olhar:
+
+    section .data
+        nome db "Eva", 0
+    section .text
+        mov rcx, 1
+        cmp byte [nome + rcx], 'v'
+        je .achou        ; salta
+        mov rcx, 0
+        .achou:
+
+Onde se erra: esquecer de pôr o zero. O laço continua pelo que vier depois
+na memória, até achar um por acaso. O tamanho sai errado, e às vezes só em
+um computador e não em outro.

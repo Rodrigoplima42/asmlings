@@ -1,0 +1,3 @@
+É a mesma linha que abre os programas com _start, com outro nome.
+~
+A linha é global desconto

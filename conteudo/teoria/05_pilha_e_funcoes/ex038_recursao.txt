@@ -1,0 +1,28 @@
+Uma pilha de contas pela metade
+
+Cada chamada para no meio, espera a de dentro e só depois termina. Na pilha,
+ficam os números de todas elas, cada um com o seu endereço de volta:
+
+    // fatorial(5)    guarda 5
+    //   fatorial(4)    guarda 4
+    //     fatorial(3)    guarda 3
+    //       fatorial(2)    guarda 2
+    //         fatorial(1)    devolve 1
+
+Na volta, cada pop tira o número de quem está terminando: 1 * 2 * 3 * 4 * 5.
+Nada disso é especial. Para o processador, chamar a si mesma é um call como
+outro.
+
+Toda função assim precisa de um caso em que não se chama de novo. Sem ele, a
+pilha cresce até o limite, uns 8 MB no Linux, e o programa cai. É o "stack
+overflow", que deu nome ao site.
+
+O fatorial cresce depressa: o de 21 já não cabe em 64 bits, e o resultado
+sai errado sem nenhum aviso.
+
+Este também poderia ser um laço, mais curto e sem usar a pilha. A recursão
+vale a pena quando o problema se divide em vários, como percorrer pastas
+dentro de pastas.
+
+Onde se erra: um caminho que faz o push e outro que não faz, mas com o mesmo
+pop no fim. Aqui, o salto do caso simples passa por cima dos dois.

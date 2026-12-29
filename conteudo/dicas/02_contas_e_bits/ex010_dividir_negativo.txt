@@ -1,0 +1,3 @@
+Troque a linha que põe 0 no rdx.
+~
+O cqo vai sozinho na linha, sem nada depois.

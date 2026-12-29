@@ -1,0 +1,6 @@
+O l de cmovl é de "menor". Quando é que o volume precisa ser trocado pelo
+limite?
+~
+Ele precisa ser trocado quando passa do limite, ou seja, quando é maior.
+~
+Troque cmovl por cmovg nos dois lugares.

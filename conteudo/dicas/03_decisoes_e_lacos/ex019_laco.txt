@@ -1,0 +1,5 @@
+Para diminuir 1 existe o dec.
+~
+O dec já muda as flags, então nem precisa do cmp.
+~
+As duas linhas são dec rcx e jnz .volta

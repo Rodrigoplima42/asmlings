@@ -1,0 +1,5 @@
+São duas linhas: comparar o rcx com 0 e saltar se for igual.
+~
+O lugar para onde saltar já existe: .pronto
+~
+As linhas são cmp rcx, 0 e je .pronto

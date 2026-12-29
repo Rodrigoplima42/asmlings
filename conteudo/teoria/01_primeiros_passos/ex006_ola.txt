@@ -1,0 +1,24 @@
+Um texto é uma fila de bytes
+
+O db (define byte) põe bytes na memória, um atrás do outro, e o nome antes
+dele é o endereço do primeiro. Um texto entre aspas vira um byte por letra.
+O número 10 é o código da quebra de linha.
+
+Na linha do tamanho, o $ quer dizer "o endereço em que estou agora". Como
+ela vem logo depois do texto, a conta $ - texto dá quantos bytes há entre os
+dois. O equ não guarda nada na memória: só dá um nome a um número.
+
+    section .data
+        aviso db "Pare!", 10
+        quantos equ $ - aviso
+    section .text
+        mov rax, quantos     ; rax = 6
+
+Contar as letras não basta. Fora do inglês, algumas ocupam mais de um byte:
+o á ocupa dois.
+
+O 1 do rdi é a saída comum. O 0 é o que se digita, e o 2 é a saída de erros.
+Para o Linux, os três são arquivos.
+
+Onde se erra: deixar outra coisa entre o texto e a linha do equ. O $ anda, e
+a conta passa a incluir o que está no meio.

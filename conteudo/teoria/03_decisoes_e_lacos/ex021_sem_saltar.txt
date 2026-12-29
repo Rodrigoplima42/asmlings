@@ -1,0 +1,31 @@
+Copiar com condição
+
+O exercício 16 escolhia o maior com um salto. O cmov faz o mesmo em uma
+linha a menos, e sem que o processador precise adivinhar para onde ir:
+
+    mov rax, 15
+    mov rbx, 42
+    cmp rax, rbx
+    cmovl rax, rbx     ; rax = 42
+
+As letras depois de cmov são as dos saltos: e, ne, g, l, ge, le, a, b.
+
+Existe também a família set, que guarda a própria resposta, 1 ou 0, em um
+registrador de 8 bits:
+
+    mov rbx, 42
+    mov rax, 0
+    cmp rbx, 42
+    sete al            ; rax = 1
+
+É assim que se guarda o resultado de uma comparação em uma variável.
+
+O cmov copia de um registrador ou da memória, mas não aceita um número
+escrito ali. Por isso o 100 foi posto no rdx antes.
+
+Quando a escolha é imprevisível, ele costuma ganhar do salto. Quando quase
+sempre dá a mesma resposta, o salto ganha.
+
+Onde se erra: usar o cmov para algo que só pode ser feito se a condição
+valer, como ler um endereço que pode não existir. Ele lê de qualquer jeito e
+só depois decide se copia.

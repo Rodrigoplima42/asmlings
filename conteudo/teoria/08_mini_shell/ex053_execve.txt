@@ -1,0 +1,29 @@
+Trocar de corpo
+
+O execve não cria nada. Ele joga fora o código e a memória do processo e põe
+no lugar os de outro programa. O número do processo continua o mesmo, e os
+arquivos abertos também.
+
+    // fork      um processo vira dois
+    // execve    um programa vira outro
+    // wait4     o pai espera
+
+Por isso, se deu certo, a linha seguinte nunca é executada: o código que a
+continha não existe mais. Se ela rodou, é porque houve um erro, e não é
+preciso conferir o rax.
+
+Nesse caso, o filho precisa sair. Sem isso, ele voltaria a ser um shell.
+
+O código de saída 127 quer dizer "não encontrei o programa". O bash usa o
+mesmo número.
+
+Separar em duas chamadas parece um desvio, mas é o que dá força ao Linux.
+Entre uma e outra, o filho pode arrumar a casa: trocar a saída, mudar de
+pasta, fechar arquivos. O programa novo herda tudo sem saber. As próximas
+peças vivem disso.
+
+O nome do programa vai duas vezes, no rdi e como primeira palavra da lista.
+É por isso que o primeiro argumento de um programa é o nome dele.
+
+Onde se erra: passar 0 no ambiente. Funciona para o echo, mas um editor não
+saberia que terminal você usa.

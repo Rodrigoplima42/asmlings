@@ -1,0 +1,3 @@
+Os três nomes ficam na mesma linha, separados por |
+~
+A linha é mov rsi, ESCREVER | CRIAR | ESVAZIAR

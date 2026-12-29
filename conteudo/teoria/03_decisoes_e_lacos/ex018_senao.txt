@@ -1,0 +1,27 @@
+O desenho de um if com else
+
+Todo compilador faz assim, seja qual for a linguagem:
+
+    //     compara
+    //     salta para .senao, se for falso
+    //     ... a primeira parte
+    //     jmp .depois
+    // .senao:
+    //     ... a segunda parte
+    // .depois:
+
+Um rótulo não é uma parede. Ele não ocupa nenhum byte e não para ninguém: é
+só um nome para um endereço.
+
+    mov rax, 1
+    .meio:
+    add rax, 1       ; rax = 2
+
+Com três opções, a ideia se repete: cada parte termina com um jmp para o
+mesmo lugar, e só a última não precisa dele.
+
+Muitas vezes dá para evitar o else. Comece com um dos valores e troque só se
+for preciso, como no exercício 16. Fica mais curto e tem um salto a menos.
+
+Onde se erra: acrescentar mais uma opção no meio e esquecer o jmp dela. O
+programa não cai. Só faz coisas a mais, sem avisar.

@@ -1,0 +1,31 @@
+Acima e abaixo, maior e menor
+
+O registrador guarda bits, e não diz se são de um número com sinal. O cmp
+prepara as flags para as duas leituras, e o salto escolhe uma:
+
+    //            com sinal    sem sinal
+    // maior      jg           ja   (above, acima)
+    // menor      jl           jb   (below, abaixo)
+    // igual      je           je
+
+O mesmo par de números dá respostas diferentes:
+
+    mov rax, -1
+    cmp rax, 1
+    jl .menor        ; salta
+    mov rax, 5
+    .menor:
+    cmp rax, 1
+    ja .acima        ; salta
+    mov rax, 5
+    .acima:
+
+Com sinal, -1 é menor que 1. Sem sinal, os mesmos bits valem mais de 18
+quintilhões.
+
+Use a família sem sinal para o que nunca é negativo: endereços, tamanhos e
+posições em uma lista. E a outra para quantias, temperaturas e diferenças.
+
+Onde se erra: uma conta de tamanhos que dá negativo. Lida sem sinal, ela
+vira um tamanho enorme e passa por qualquer teste do tipo "é maior que o
+mínimo?". Muita falha de segurança nasceu assim.

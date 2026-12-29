@@ -1,0 +1,6 @@
+O salto leva para longe do mov que põe o 1. Em que caso ele deveria
+acontecer?
+~
+Ele deve saltar quando a senha está errada, ou seja, quando é diferente.
+~
+Troque je por jne nos dois lugares.

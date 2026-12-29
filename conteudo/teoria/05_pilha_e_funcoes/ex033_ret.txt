@@ -1,0 +1,23 @@
+Como ele sabe para onde voltar
+
+Com um jmp, não haveria volta: a função pode ser chamada de vários lugares.
+O call resolve isso com a pilha. Ele põe nela o endereço da próxima
+instrução e só então salta. O ret tira esse endereço e salta para ele.
+
+    // call dobro    é o mesmo que    push do endereço seguinte
+    //                                jmp dobro
+    // ret           é o mesmo que    pop para o endereço de onde continuar
+
+Por isso uma função pode chamar outra, que chama outra: cada volta fica
+empilhada em cima da anterior.
+
+As funções ficam depois da saída do programa. Se a dobro estivesse logo
+abaixo do mov rbx, rax, o processador entraria nela sem que ninguém
+chamasse, e o ret tiraria da pilha algo que não é um endereço de volta.
+
+O _start não é uma função. Ninguém deu call nele, então não há para onde
+voltar, e o programa acaba com o syscall.
+
+Onde se erra: deixar algo na pilha antes do ret. Ele não confere nada, só
+tira o que estiver em cima e salta para lá. É essa confiança que ataques
+antigos exploravam, trocando o endereço de volta por outro.

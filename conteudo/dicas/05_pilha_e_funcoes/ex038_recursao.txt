@@ -1,0 +1,5 @@
+Aperte x e veja quanto vale o rdi em cada imul.
+~
+São duas linhas: uma antes do dec e outra depois do call.
+~
+Ponha push rdi antes do dec rdi, e pop rdi depois do call fatorial.

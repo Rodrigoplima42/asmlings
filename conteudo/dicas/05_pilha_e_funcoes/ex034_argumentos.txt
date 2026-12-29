@@ -1,0 +1,4 @@
+O primeiro número vai no primeiro registrador da lista, e o segundo, no
+segundo.
+~
+Troque rax por rdi, e rbx por rsi, só nas duas primeiras linhas.

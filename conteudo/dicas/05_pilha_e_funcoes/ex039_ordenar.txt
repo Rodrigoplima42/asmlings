@@ -1,0 +1,7 @@
+Os dois valores já estão em registradores, então não é preciso um terceiro
+lugar para a troca.
+~
+São os mesmos endereços das duas linhas que leram, agora do lado do destino,
+e com os registradores trocados.
+~
+As linhas são mov [rdi + rcx*8], rdx e mov [rdi + rcx*8 + 8], rax

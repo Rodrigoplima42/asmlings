@@ -1,0 +1,5 @@
+Primeiro troque o lado: depois do shr, o rbx fica com 0xFF80.
+~
+Agora falta tirar o FF da frente. Você viu como no exercício 12.
+~
+A segunda linha é and rbx, 0xFF

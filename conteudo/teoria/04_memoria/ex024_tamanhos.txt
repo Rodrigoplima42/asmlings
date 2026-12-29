@@ -1,0 +1,30 @@
+Quatro tamanhos
+
+    // db   1 byte     al   byte
+    // dw   2 bytes    ax   word
+    // dd   4 bytes    eax  dword
+    // dq   8 bytes    rax  qword
+
+O d é de define. Os nomes da direita são estranhos porque word era o tamanho
+do processador de 1978, de 16 bits. O dword é o dobro, e o qword, quatro
+vezes.
+
+A memória não lembra o que você pôs nela. Os bytes ficam em fila, sem
+separação, e quem lê precisa saber o tamanho. O número menor vem primeiro,
+de trás para a frente:
+
+    section .data
+        n dd 0x11223344
+    section .text
+        movzx rax, byte [n]    ; rax = 0x44
+        movzx rbx, word [n]    ; rbx = 0x3344
+        mov ecx, [n]           ; rcx = 0x11223344
+
+Isso se chama little endian. Os processadores de celular também guardam
+assim, e a internet, ao contrário.
+
+No movzx é preciso dizer byte ou word, porque o registrador de destino é
+maior e não diz quanto ler.
+
+Onde se erra: ler mais do que há. Funciona quando o que vem depois é zero, e
+falha no dia em que você acrescenta uma variável.

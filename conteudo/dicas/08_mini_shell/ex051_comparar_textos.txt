@@ -1,0 +1,7 @@
+O byte da vez já está no al. A primeira parte é uma comparação e um salto
+para .sim.
+~
+Depois, são dois inc e um salto sem condição para o começo da função, que se
+chama iguais.
+~
+As linhas são cmp al, 0, je .sim, inc rdi, inc rsi e jmp iguais

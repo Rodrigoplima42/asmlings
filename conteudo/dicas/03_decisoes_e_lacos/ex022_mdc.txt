@@ -1,0 +1,6 @@
+O resto do div fica no rdx, e antes dele o rdx precisa ser zero.
+~
+A ordem importa: se o rbx receber o resto primeiro, o valor que iria para o
+rax já se perdeu.
+~
+São quatro linhas: mov rdx, 0, div rbx, mov rax, rbx e mov rbx, rdx

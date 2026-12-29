@@ -1,0 +1,32 @@
+Contar para trás
+
+Em um laço, algo muda a cada volta e algo decide a hora de parar. Contando
+para trás, a mesma instrução faz as duas coisas, porque o dec liga o ZF
+quando chega a zero.
+
+    mov rax, 1
+    mov rcx, 5
+    .dobrar:
+    add rax, rax
+    dec rcx
+    jnz .dobrar
+    mov rbx, rax     ; rbx = 32
+
+Para contar para a frente, é preciso comparar com o limite:
+
+    mov rcx, 0
+    .volta:
+    inc rcx
+    cmp rcx, 5
+    jl .volta
+    mov rax, rcx     ; rax = 5
+
+O processador tem uma instrução loop, que diminui o rcx e salta. Ela parece
+perfeita, mas é mais lenta que as duas separadas, e por isso quase não é
+usada.
+
+O while, o for e o repeat das outras linguagens viram todos isto: um rótulo,
+uma conta e um salto.
+
+Onde se erra: pôr o rótulo antes das linhas que preparam os valores. A cada
+volta tudo recomeça, e o laço nunca acaba.

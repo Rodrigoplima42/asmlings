@@ -1,0 +1,28 @@
+Para onde o rcx foi
+
+Quando o programa pede algo, o processador passa a rodar o código do Linux,
+que tem poderes que o seu não tem. Na volta, ele precisa saber de onde
+continuar.
+
+O syscall foi feito para ser rápido, então não usa a pilha: ele guarda o
+endereço de volta no próprio rcx, e as flags no r11. O que havia nos dois se
+perde.
+
+    // depois de um syscall:
+    //     rax    a resposta
+    //     rcx    o endereço da instrução seguinte
+    //     r11    as flags
+    //     os outros ficam como estavam
+
+É mais simples do que com uma função comum, que pode estragar nove. Com um
+syscall, são só três.
+
+Este erro é difícil de achar, porque nada na linha do syscall fala do rcx.
+Quando um valor muda sem explicação, o passo a passo mostra em que instrução
+foi.
+
+É também por isso que o quarto dado de uma chamada vai no r10, e não no rcx
+como nas funções: o rcx já está ocupado.
+
+Onde se erra: trocar o contador de lugar em uma linha e esquecer a outra. O
+laço passa a contar em um registrador e a conferir outro.

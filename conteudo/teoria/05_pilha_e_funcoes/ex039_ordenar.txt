@@ -1,0 +1,26 @@
+Um endereço e uma quantidade
+
+A função não recebe a lista, e sim onde ela começa. Assim, a mesma função
+serve para qualquer lista, e o que ela muda, muda no lugar original. É a
+mesma combinação que você usa para escrever na tela: o endereço no rsi e a
+quantidade no rdx.
+
+Este método se chama bubble sort. A cada passada, o maior sobra no fim:
+
+    //  7  -3  12   0   5
+    // -3   7   0   5  12
+    // -3   0   5   7  12
+
+É simples, mas lento: com o dobro de números, leva quatro vezes mais tempo.
+Para mil, tudo bem. Para um milhão, os métodos das bibliotecas são milhares
+de vezes mais rápidos.
+
+Repare no jmp ordenar no fim. Ele volta ao começo da própria função sem usar
+call, então a pilha não cresce, e o ret continua levando para quem chamou de
+verdade.
+
+O jle depois do dec cobre dois casos de uma vez: a lista que acabou de ser
+ordenada e a que chegou vazia ou com um número só.
+
+Onde se erra: percorrer até o último número, e não até o penúltimo. O último
+não tem vizinho, e a função compararia com o que estiver depois da lista.

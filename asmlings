@@ -1,0 +1,31 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd) || exit 1
+vigia="$raiz/.cache/vigia"
+
+falta() {
+    echo "Não encontrei o comando '$1'. $2" >&2
+    exit 1
+}
+
+if [ "$(uname -m)" != x86_64 ]; then
+    echo "O asmlings só funciona em um processador x86-64, e o seu é $(uname -m)." >&2
+    exit 1
+fi
+command -v python3 >/dev/null 2>&1 || falta python3 "Instale o Python 3.12 ou mais novo."
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    echo "O asmlings precisa do Python 3.12 ou mais novo (o seu é o $(python3 -V 2>&1 | cut -d' ' -f2))." >&2
+    exit 1
+fi
+command -v nasm >/dev/null 2>&1 || falta nasm "Instale com 'sudo dnf install nasm' ou 'sudo apt install nasm'."
+command -v gcc >/dev/null 2>&1 || falta gcc "Instale com 'sudo dnf install gcc' ou 'sudo apt install gcc'."
+
+# Na primeira vez, e de novo sempre que o vigia mudar.
+if [ ! -x "$vigia" ] || [ -n "$(find "$raiz/lib/vigia.c" -newer "$vigia")" ]; then
+    mkdir -p "$raiz/.cache"
+    if ! gcc -std=gnu17 -O1 -Wall -Wextra "$raiz/lib/vigia.c" -o "$vigia"; then
+        echo "Não consegui compilar o lib/vigia.c." >&2
+        exit 1
+    fi
+fi
+
+PYTHONPYCACHEPREFIX="$raiz/.cache" exec python3 -X utf8 "$raiz/src/main.py" "$@"

@@ -1,0 +1,28 @@
+As letras são números em ordem
+
+Na tabela ASCII, dos anos 60, as letras estão em sequência, e por isso dá
+para comparar:
+
+    // '0' a '9'    48 a 57
+    // 'A' a 'Z'    65 a 90
+    // 'a' a 'z'    97 a 122
+    // espaço       32
+
+A distância entre a maiúscula e a minúscula foi escolhida de propósito: 32 é
+um bit só. Tirar 32 dá no mesmo que apagar esse bit.
+
+    mov al, 'g'
+    sub al, 32       ; al = 71
+    mov al, 'g'
+    and al, 0xDF     ; al = 71
+
+Para testar um intervalo, são duas comparações, e basta uma falhar para
+sair. Quem escreve um e em outras linguagens está escrevendo exatamente
+isto.
+
+As letras com acento não estão na tabela. Em UTF-8, o á são dois bytes, 195
+e 161, e os dois ficam acima do 'z'. Este programa passa por eles sem
+estragar nada, mas também não os deixa maiúsculos.
+
+Onde se erra: usar jl e jg com letras. Um byte acima de 127, como os dos
+acentos, lido com sinal é negativo, e a comparação dá o contrário.

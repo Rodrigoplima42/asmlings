@@ -1,0 +1,25 @@
+O Linux responde no rax
+
+Todo syscall devolve alguma coisa, e sempre no mesmo lugar. Ao escrever na
+tela, você a ignorava. Ao ler, ela é indispensável, porque só o Linux sabe
+quanto veio.
+
+    // rax > 0    quantos bytes foram lidos
+    // rax = 0    acabou: não há mais o que ler
+    // rax < 0    deu errado
+
+O Enter também vem, como o byte 10. Por isso a saída já pula de linha
+sozinha.
+
+O número no rdx é um limite, e não um pedido. Se a pessoa digitar mais do
+que cabe, o resto fica esperando a próxima leitura.
+
+Se o limite for maior que o lugar reservado, o Linux escreve em cima do que
+vier depois, porque confia no que você disse. Foi por uma leitura sem limite
+que se espalhou, em 1988, o primeiro grande verme da internet.
+
+O teclado, um arquivo e outro computador na rede são lidos com esta mesma
+chamada. Só muda o número no rdi.
+
+Onde se erra: pôr alguma coisa entre o syscall e a linha que guarda o rax.
+Qualquer mov rax, 1 no caminho apaga a resposta.

@@ -1,0 +1,27 @@
+O que cada processo carrega
+
+O Linux guarda uma ficha de cada processo. Nela estão a pasta atual, os
+arquivos abertos, o dono e outras coisas. O fork copia a ficha, e o execve a
+mantém.
+
+    // shell           pasta: /home/ana
+    //   filho: ls     pasta: /home/ana     herdou do pai
+
+A herança só desce. Nada do que um filho faz na própria ficha volta para o
+pai. É também por isso que um script não consegue mudar a pasta do terminal
+em que você o chamou.
+
+Um nome que não começa com barra é procurado a partir da pasta atual. Quem
+faz essa conta é o Linux, a cada arquivo aberto, e não o programa.
+
+O .. é uma pasta de verdade, que existe dentro de todas as outras e leva à
+de cima. Por isso o cd .. funciona sem nenhum código a mais.
+
+O pwd usado aqui é um programa comum. Ele pergunta ao Linux qual é a pasta
+dele, que é a que herdou do seu shell.
+
+No bash, um cd sozinho vai para a sua pasta pessoal. No nosso, a segunda
+palavra é o 0 que marca o fim da lista, e o Linux recusa.
+
+Onde se erra: fazer o que é do shell dentro do filho. O comando roda, não dá
+erro nenhum e não muda nada.

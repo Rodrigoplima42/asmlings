@@ -1,0 +1,27 @@
+Ler de trás para a frente
+
+Do começo, seria preciso achar todas as barras e lembrar da última. Do fim,
+a primeira que aparece já é a certa. Quando a resposta está perto do fim,
+vale a pena começar por lá.
+
+    //  / h o m e / a n a / f o t o s 0
+    //                      ↑         ↑
+    //                      acaba     começa
+
+O laço não precisa conferir se passou do começo, porque todo caminho
+completo começa com uma barra. Ela serve de sentinela: um valor que garante
+a parada. O zero no fim dos textos é outra.
+
+O caso de / é diferente, porque não há nada depois da barra. O código que
+vem em seguida cuida dele: se o nome está vazio, volta um byte e mostra a
+própria barra.
+
+O caminho completo não está escrito na ficha do processo. O Linux sabe qual
+é a pasta e sobe de uma em uma até a raiz, juntando os nomes.
+
+O bash faz convites muito mais enfeitados, com cores, usuário e hora. A
+receita fica em uma variável chamada PS1.
+
+Onde se erra: ler um byte antes do começo de um lugar. Aqui a barra impede.
+Em um texto que pode não ter nenhuma, o laço continuaria para trás pela
+memória.

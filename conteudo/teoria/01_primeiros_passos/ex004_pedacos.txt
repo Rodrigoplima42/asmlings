@@ -1,0 +1,28 @@
+Um registrador, quatro nomes
+
+O mesmo registrador atende por vários nomes, um para cada tamanho:
+
+    // rax   os 64 bits
+    // eax   os 32 do fim
+    // ax    os 16 do fim
+    // al    os 8 do fim
+
+O rbx tem ebx, bx e bl. Os numerados usam letras no final: r8, r8d, r8w e
+r8b.
+
+É uma história de compatibilidade. O processador de 1978 tinha o ax, de 16
+bits. O de 1985 aumentou para 32 e o chamou de eax. O de 2003 foi a 64, com
+o rax. Todos os nomes continuaram valendo.
+
+Mexer em um pedaço pequeno não toca no resto. Mas há uma exceção: escrever
+em um de 32 bits zera a metade de cima.
+
+    mov rax, -1          ; rax = -1
+    mov al, 0            ; rax = 0xffffffffffffff00
+    mov rax, -1
+    mov eax, 5           ; rax = 5
+
+O 0x diz que o número está em hexadecimal, em que cada algarismo vale 4
+bits.
+
+Onde se erra: contar que o resto está zerado depois de um mov para o al.

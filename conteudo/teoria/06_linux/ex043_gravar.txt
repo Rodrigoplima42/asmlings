@@ -1,0 +1,27 @@
+Vários sim e não em um número
+
+Cada modo é uma potência de dois, então ocupa um bit só, e dá para juntar
+quantos quiser sem que um atrapalhe o outro. É o or do exercício 13.
+
+    //  ESCREVER       1    00 0000 0001
+    //  CRIAR         64    00 0100 0000
+    //  ESVAZIAR     512    10 0000 0000
+    //  juntos       577    10 0100 0001
+
+    mov rax, 1 | 64 | 512    ; rax = 577
+
+Quem faz esta conta é o NASM, ao montar. O processador só vê o 577.
+
+O 0o644 está em base 8, em que cada algarismo são 3 bits. É por isso que as
+permissões se escrevem assim: 6 é ler e escrever, para o dono, e os dois 4
+são só ler, para os outros. É o mesmo número do comando chmod.
+
+Sem o ESVAZIAR, um texto curto gravado sobre um longo deixa sobrar o fim do
+antigo. Para acrescentar no fim, existe outro modo, o 1024.
+
+O fechar não é enfeite: há um limite de arquivos abertos ao mesmo tempo. Ao
+terminar, o Linux fecha os que sobraram.
+
+Onde se erra: esquecer a permissão ao criar. O Linux usa o que estiver no
+rdx, e o arquivo nasce com permissões sem sentido, que às vezes nem o dono
+consegue abrir.

@@ -1,0 +1,27 @@
+Chamar sem saber quem
+
+Em um call comum, o destino está escrito na instrução. Com um registrador,
+ele só é decidido com o programa rodando. A função que recebe não sabe o que
+vai chamar, só que segue o combinado.
+
+    // call r13      a função cujo endereço está no r13
+    // call [r13]    a função cujo endereço está na memória, em r13
+
+É a base de muita coisa. A função de ordenar do C recebe outra, que diz qual
+de dois itens vem antes. O map e o filter das outras linguagens também. Um
+botão que chama o seu código ao ser clicado guarda um endereço.
+
+E é como funcionam os objetos: cada um leva o endereço de uma tabela com as
+funções da classe dele, e chamar um método é um call para um item da tabela.
+
+Três push no começo fazem duas coisas ao mesmo tempo. Guardam o que precisa
+ser devolvido e deixam o rsp múltiplo de 16, porque três mais o endereço de
+volta são 32 bytes.
+
+    push rbx
+    push r12
+    pop r12
+    pop rbx
+
+Onde se erra: deixar a lista ou o contador no rdi, rsi ou rcx. Durante o
+call, a função do C pode usar todos eles, e no exercício de hoje usa.

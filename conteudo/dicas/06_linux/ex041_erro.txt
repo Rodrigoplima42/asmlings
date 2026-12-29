@@ -1,0 +1,5 @@
+São duas linhas: uma comparação com 0 e um salto.
+~
+Para saltar quando é negativo, use o "menor" com sinal: jl
+~
+As linhas são cmp rax, 0 e jl erro

@@ -1,0 +1,25 @@
+Contas que gastam um operando
+
+Em outras linguagens, c = a + b deixa o a e o b como estavam. Aqui não há
+lugar para um terceiro nome: um dos dois dá lugar ao resultado.
+
+    mov rax, 10
+    mov rbx, 4
+    add rax, rbx     ; rax = 14, rbx = 4
+    sub rax, 5       ; rax = 9
+    inc rax          ; rax = 10
+    dec rax          ; rax = 9
+    neg rax          ; rax = -9
+
+O inc soma 1, o dec tira 1 e o neg troca o sinal.
+
+Se você ainda precisar do valor antigo, copie-o antes para outro
+registrador. Boa parte do trabalho em Assembly é decidir quem fica com o
+quê.
+
+Um negativo é guardado como se a conta desse a volta: abaixo do zero vem o
+maior número de todos. Por isso -1 é escrito com todos os bits ligados, e a
+soma comum funciona com ele sem nenhum cuidado especial.
+
+Onde se erra: na soma a ordem não muda o resultado, só o lugar em que ele
+fica. Na subtração, muda os dois.

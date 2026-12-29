@@ -1,0 +1,25 @@
+Uma rua cheia de casas
+
+A memória é como uma rua: cada byte é uma casa, e o endereço é o número
+dela. O nome idade é o número da casa. Os colchetes abrem a porta.
+
+    section .data
+        ano dq 1984
+    section .text
+        mov rax, [ano]     ; rax = 1984
+        mov rbx, ano
+        mov rcx, [rbx]     ; rcx = 1984
+
+O endereço também cabe em um registrador, e aí os colchetes vão em volta
+dele. É o que outras linguagens chamam de ponteiro.
+
+O programa é dividido em partes. A .text tem o código e não pode ser mudada.
+A .data tem os dados que começam com um valor. Os endereços que o NASM
+deixou em branco são preenchidos pelo ld, quando ele decide onde cada parte
+vai ficar.
+
+Quando você escreve um texto na tela, passa o endereço dele, sem colchetes,
+porque é o Linux que vai até lá ler.
+
+Onde se erra: esquecer os colchetes. O NASM não reclama, porque um endereço
+também é um número. O programa roda e dá uns 4 milhões no lugar da resposta.

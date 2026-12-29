@@ -1,0 +1,6 @@
+São duas linhas: uma que prepara o rdi e outra que chama.
+~
+O número está na memória, no endereço que o rbx guarda, então precisa de
+colchetes. A função já está no registrador, e não precisa.
+~
+As linhas são mov rdi, [rbx] e call r13

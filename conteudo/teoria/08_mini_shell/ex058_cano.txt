@@ -1,0 +1,26 @@
+Programas pequenos, juntos
+
+O cano é um pedaço de memória do Linux, de uns 64 KB. Um lado escreve, o
+outro lê, e os dois rodam ao mesmo tempo. Se ele enche, quem escreve dorme.
+Se esvazia, quem lê dorme.
+
+    //  sort  →  1 ▷═══════▷ 0  →  head
+
+Esta ideia é de 1973, e mudou o jeito de fazer programas: em vez de um que
+faz tudo, vários que fazem uma coisa só e se combinam. Nenhum deles sabe do
+cano.
+
+A função ligar fecha as duas pontas depois do dup2, e isso não é capricho.
+Quem lê só recebe o "acabou" quando ninguém mais tem a ponta de escrever
+aberta. Se o segundo programa ficasse com uma cópia dela, esperaria para
+sempre por si mesmo.
+
+Com três programas, o código não muda. Depois de separar o primeiro, o resto
+da lista volta para virar_programa, que acha a próxima barra e faz tudo de
+novo.
+
+O código de saída é o do último programa, porque é ele que o shell espera.
+No bash é igual.
+
+Onde se erra: trocar as pontas. Para lembrar, a ordem é a mesma do teclado e
+da tela: 0 lê, 1 escreve.

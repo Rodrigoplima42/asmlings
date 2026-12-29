@@ -1,0 +1,5 @@
+São três linhas: o número da chamada no rax, o endereço no rdi e o syscall.
+~
+Cada posição da lista tem 8 bytes. A segunda palavra está em [palavras + 8].
+~
+As linhas são mov rax, 80, mov rdi, [palavras + 8] e syscall

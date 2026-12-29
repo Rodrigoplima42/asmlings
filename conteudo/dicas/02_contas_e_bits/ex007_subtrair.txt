@@ -1,0 +1,5 @@
+A conta é o que foi pago menos o preço, e não o contrário.
+~
+Se fizer sub rax, rbx, o troco fica no rax. Falta levá-lo para o rbx.
+~
+São duas linhas: sub rax, rbx e depois mov rbx, rax

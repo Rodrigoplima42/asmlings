@@ -1,0 +1,29 @@
+Um lugar que não ocupa lugar
+
+O arquivo do programa guarda os bytes da .data, um por um. Da .bss, guarda
+só o tamanho: são todos zero, então não há o que gravar. Um programa com 100
+MB na .bss continua com poucos KB no disco.
+
+    // resb   reserva bytes
+    // resw   de 2 em 2
+    // resd   de 4 em 4
+    // resq   de 8 em 8
+
+O número é a quantidade de itens. Um resq 5 são 40 bytes.
+
+    section .bss
+        placar resd 2
+    section .text
+        mov eax, [placar]        ; rax = 0
+        mov dword [placar + 4], 9
+        mov ebx, [placar + 4]    ; rbx = 9
+
+Os zeros são garantidos pelo Linux, que limpa a memória antes de entregá-la.
+Sem isso, um programa poderia ler o que outro deixou para trás.
+
+Quando não se sabe quanto vai ser preciso, pede-se memória ao Linux com o
+programa já rodando. É o que o malloc do C faz por baixo.
+
+Onde se erra: pedir com resb a quantidade de itens, e não a de bytes. A
+lista fica menor do que deveria, e os últimos números caem em cima do que
+vem depois.

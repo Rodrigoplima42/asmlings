@@ -1,0 +1,22 @@
+Do texto ao programa
+
+O processador só entende números. Cada instrução, como mov rax, 60, é um
+jeito legível de escrever alguns bytes. Trocar uma coisa pela outra é o
+trabalho do NASM, e o ld faz do resultado um programa que o Linux sabe
+abrir:
+
+    $ nasm -f elf64 sair.asm
+    $ ld -o sair sair.o
+    $ ./sair
+
+Aqui, tudo isso acontece sozinho quando você salva. A tecla b mostra os
+bytes que cada linha virou.
+
+O _start: é um rótulo, um nome para um lugar do código. O Linux começa por
+ele, e o global deixa que o nome seja visto de fora do arquivo.
+
+Dali em diante, o processador faz uma instrução depois da outra, de cima
+para baixo. Ele não sabe onde o programa acaba. Se ninguém pedir para sair,
+ele passa da última linha e tenta executar o que houver depois, até cair.
+
+Onde se erra: achar que o fim do arquivo é o fim do programa.

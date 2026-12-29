@@ -1,0 +1,5 @@
+Aperte x e veja o que acontece com o rcx na linha do syscall.
+~
+Um registrador que ninguém usa neste programa é o rbx. O r12 também serve.
+~
+Troque o rcx pelo rbx nas duas linhas em que ele aparece.

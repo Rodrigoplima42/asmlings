@@ -1,0 +1,26 @@
+Dois textos, um passo de cada vez
+
+Os textos são iguais se todos os bytes combinam, inclusive o zero do fim. É
+ele que separa sai de sair: no quarto byte, um tem o zero e o outro tem o r.
+
+    //  s  a  i  0
+    //  s  a  i  r
+    //           ↑ diferentes
+
+Assim, não é preciso medir os textos antes. A função para no primeiro byte
+diferente, que em geral é logo o primeiro.
+
+Em C, comparar dois textos com == compara os endereços, e não as letras. É o
+mesmo engano que você faria com um cmp rdi, rsi. Por isso existe lá a função
+strcmp.
+
+O laço volta para o próprio nome da função com jmp, e não com call. Nada é
+empilhado, então o ret no fim continua certo.
+
+Comandos como sair são chamados de internos: o próprio shell os faz, sem
+procurar um programa. O exit do bash é assim, e o cd também, por um motivo
+que aparece logo adiante.
+
+Onde se erra: ao comparar senhas, parar no primeiro erro entrega uma pista.
+Medindo o tempo, dá para descobrir uma letra de cada vez. Para isso existem
+funções que olham sempre todos os bytes.

@@ -1,0 +1,4 @@
+Leia o que o NASM disse e aperte d de novo se precisar: o mul não aceita
+dois registradores.
+~
+Basta acrescentar uma letra na frente de mul.

@@ -1,0 +1,24 @@
+Dezesseis gavetas
+
+Um processador de 64 bits tem 16 registradores de uso geral:
+
+    rax  rbx  rcx  rdx  rsi  rdi  rbp  rsp
+    r8   r9   r10  r11  r12  r13  r14  r15
+
+Cada um guarda um número de 64 bits, que vai até uns 18 quintilhões. Não há
+variáveis, nem tipos: para o processador, tudo é número.
+
+São os lugares mais rápidos do computador, e quase toda conta passa por
+eles. O resto fica na memória, que é enorme, mas mais lenta.
+
+Os primeiros nomes vêm de longe. O a era o acumulador, onde ficavam as
+contas, e o c era o contador. O r na frente veio só com os 64 bits.
+
+    mov rax, 5     ; rax = 5
+    mov rax, 9     ; rax = 9
+
+O valor antigo some sem aviso. Um dos registradores já tem dono: o rsp cuida
+da pilha, que você vai ver mais adiante.
+
+Onde se erra: usar um nome que não existe, como rex. Não dá para inventar
+registradores.

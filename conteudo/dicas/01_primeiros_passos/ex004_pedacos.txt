@@ -1,0 +1,3 @@
+O mov rbx troca os 64 bits de uma vez. Use o nome do pedaço de 8 bits.
+~
+A segunda linha precisa começar com mov bl

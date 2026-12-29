@@ -1,0 +1,3 @@
+Só saíram os 5 primeiros bytes. O rdx precisa receber o tamanho inteiro.
+~
+O nome criado com equ vale como um número: mov rdx, tamanho

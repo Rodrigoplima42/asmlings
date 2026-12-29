@@ -1,0 +1,25 @@
+Dar a volta
+
+Quando o resultado passa do limite, os bits que sobram se perdem, como no
+odômetro de um carro que volta ao zero. Com 8 bits, a volta é a cada 256:
+300 - 256 = 44.
+
+    mov al, 255
+    add al, 1        ; al = 0
+    sub al, 1        ; al = 255
+
+O processador não para nem reclama. Ele só anota o que houve em alguns bits
+chamados flags. O da "sobra" é o CF, de carry flag, o "vai um" da conta de
+escola.
+
+Com sinal, o limite é outro. Em 8 bits, vai de -128 a 127, e passar dele
+leva ao outro extremo. Quem avisa é o OF, de overflow flag:
+
+    mov al, 127
+    add al, 1        ; al = -128
+
+Há falhas famosas por causa disso. Em 1996, o foguete Ariane 5 explodiu
+porque um número de 64 bits foi posto em um de 16.
+
+Onde se erra: escolher o tamanho pelos números que entram. O que precisa
+caber é o maior resultado que pode sair.

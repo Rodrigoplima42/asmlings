@@ -1,0 +1,25 @@
+Um resultado que não cabe
+
+Dois números de 64 bits, multiplicados, podem precisar de 128. O mul leva
+isso a sério: ele multiplica o rax pelo que você indicar e espalha o
+resultado por dois registradores, com a parte de cima no rdx e a de baixo no
+rax.
+
+    mov rax, 6
+    mov rbx, 7
+    mul rbx            ; rax = 42, rdx = 0
+
+O imul com dois operandos guarda só os 64 bits de baixo, o que quase sempre
+basta. Ele também tem uma forma com três, a única em que o destino pode ser
+diferente dos dois fatores:
+
+    mov rcx, 9
+    imul rdx, rcx, 5   ; rdx = 45, rcx = 9
+
+O terceiro precisa ser um número escrito ali, e não um registrador.
+
+O i vem de integer, inteiro com sinal. Nos 64 bits de baixo, o resultado é o
+mesmo com sinal ou sem. Por isso o imul serve para os dois casos.
+
+Onde se erra: usar o mul e esquecer que ele apaga o rdx, mesmo quando o
+resultado é pequeno.

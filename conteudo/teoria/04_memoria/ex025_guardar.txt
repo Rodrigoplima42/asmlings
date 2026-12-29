@@ -1,0 +1,25 @@
+Quem diz o tamanho
+
+Quando há um registrador na linha, o tamanho é o dele. Sem um, é preciso
+escrever:
+
+    section .data
+        total dq 0
+    section .text
+        mov rax, 7
+        mov [total], rax          ; total = 7
+        add qword [total], 5      ; total = 12
+        inc qword [total]         ; total = 13
+
+As contas funcionam direto na memória. Por dentro, o processador lê, soma e
+grava, então é mais lento do que em um registrador.
+
+Só há uma regra: no máximo um dos lados pode ser a memória. Para copiar de
+um lugar para outro, passe por um registrador.
+
+As versões novas do NASM aceitam a linha sem o tamanho e escolhem um byte
+só, sem dizer nada. As antigas recusam. Este curso recusa também: um byte no
+lugar de oito é o tipo de erro que só aparece quando o número passa de 255.
+
+Onde se erra: gravar com um tamanho maior que o da variável. O que passar
+vai por cima da vizinha, que muda sem que nenhuma linha fale dela.

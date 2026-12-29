@@ -1,0 +1,8 @@
+Você já fez as três partes: abrir está no exercício 41, conferir o erro
+também, e trocar um arquivo por outro no 57.
+~
+Para abrir: 2 no rax, [rsp + 16] no rdi, 0 no rsi e syscall. Depois cmp rax,
+0 e jl .sem_arquivo
+~
+Para trocar: mov rdi, rax, mov rsi, 0, mov rax, 33 e syscall. No fim, mov
+byte [calado], 1

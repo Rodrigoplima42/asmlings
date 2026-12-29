@@ -1,0 +1,3 @@
+São duas linhas a mais: uma antes de tudo e outra logo antes do ret.
+~
+Ponha push rbx no começo da função e pop rbx antes do ret.

@@ -1,0 +1,6 @@
+A posição 1 fica 8 bytes adiante, e a posição 2, 16. Que conta com o rcx dá
+isso?
+~
+Dentro dos colchetes, dá para multiplicar o registrador por 8.
+~
+A linha é add rbx, [precos + rcx*8]

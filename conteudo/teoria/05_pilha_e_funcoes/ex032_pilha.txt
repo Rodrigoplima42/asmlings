@@ -1,0 +1,29 @@
+O rsp anda para trás
+
+A pilha é um pedaço comum da memória. O rsp guarda o endereço do topo, e ela
+cresce para baixo, na direção dos endereços menores.
+
+    mov rbx, 7
+    push rbx         ; é o mesmo que sub rsp, 8 e mov [rsp], rbx
+    mov rbx, 0
+    pop rbx          ; rbx = 7
+
+O pop não apaga nada: só copia o valor e soma 8 ao rsp. O que estava lá
+continua na memória até alguém escrever por cima.
+
+Para devolver tudo ao lugar, os pop vêm na ordem contrária à dos push. Aqui,
+a ordem igual serviu para trocar.
+
+Dá para espiar sem tirar: [rsp] é o do topo, [rsp + 8] é o que está embaixo
+dele.
+
+    push 10
+    push 20
+    mov rax, [rsp]        ; rax = 20
+    mov rbx, [rsp + 8]    ; rbx = 10
+    add rsp, 16
+
+A última linha joga os dois fora, sem usar pop.
+
+Onde se erra: um push a mais ou a menos. Não há erro na hora. O estrago
+aparece bem depois, quando alguém tira da pilha algo que não era seu.

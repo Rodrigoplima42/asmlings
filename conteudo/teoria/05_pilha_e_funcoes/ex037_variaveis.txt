@@ -1,0 +1,30 @@
+O quadro de uma função
+
+É aqui que moram as variáveis locais das outras linguagens. Cada chamada tem
+o seu pedaço da pilha, chamado de quadro, e ele deixa de valer quando a
+função volta.
+
+    //  [rsp]         a + b
+    //  [rsp + 8]     a - b
+    //  [rsp + 16]    o endereço de volta
+
+Reservar custa uma subtração, não importa o tamanho. É por isso que uma
+variável local é tão barata. E como ninguém limpa o lugar, ela começa com o
+que a função anterior deixou ali: é o famoso lixo de uma variável sem valor
+inicial em C.
+
+Muito código usa também o rbp, que fica parado enquanto o rsp anda:
+
+    // push rbp
+    // mov rbp, rsp
+    // sub rsp, 16
+    // ...
+    // leave            desfaz as duas linhas de cima
+    // ret
+
+Assim, cada variável fica sempre à mesma distância do rbp, mesmo com um push
+no meio.
+
+Onde se erra: gravar além do que foi reservado. Logo acima das variáveis
+está o endereço de volta. Se um texto maior que o lugar cair em cima dele, o
+ret vai para onde o texto mandar.

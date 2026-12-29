@@ -1,0 +1,25 @@
+Múltiplo de 16
+
+Algumas instruções leem 16 bytes de uma vez, e exigem que o endereço seja
+múltiplo de 16. O C as usa à vontade, também para guardar coisas na pilha, e
+por isso combinou que ela esteja sempre alinhada na hora de um call.
+
+    // no começo do main    rsp = ...8    por causa do endereço de volta
+    // depois do sub        rsp = ...0    pode chamar
+
+Quem erra isso tem uma surpresa desagradável: muitas funções não ligam. O
+mesmo programa, sem o número com vírgula, funcionaria. O erro só aparece
+quando a função usa uma daquelas instruções.
+
+A conta é simples. Dentro de uma função, conte os push e o que foi
+reservado: o total, em pedaços de 8, precisa ser ímpar.
+
+O printf aceita uma quantidade qualquer de valores, e nem ele sabe quantos
+vieram. Quem diz são os % do formato. Se houver um % a mais, ele lê o que
+estiver no próximo registrador.
+
+Os números com vírgula vão no xmm0 a xmm7, e o rax diz ao printf quantos
+foram usados. O resto segue a ordem de sempre.
+
+Onde se erra: esquecer que o printf pode estragar nove registradores. O que
+precisar sobreviver a ele vai para o rbx ou para a pilha.

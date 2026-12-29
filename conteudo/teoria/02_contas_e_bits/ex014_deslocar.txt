@@ -1,0 +1,28 @@
+Multiplicar empurrando
+
+No nosso sistema, pôr um zero no fim multiplica por 10. Em binário,
+multiplica por 2. Deslocar para a esquerda é isso:
+
+    mov rax, 5
+    shl rax, 1       ; rax = 10
+    shl rax, 3       ; rax = 80
+    shr rax, 4       ; rax = 5
+
+Deslocar 3 casas multiplica por 8, que é 2 três vezes. Para a direita,
+divide e joga fora o resto. Os compiladores trocam contas por deslocamentos
+o tempo todo, porque eles são muito mais rápidos que uma divisão.
+
+Com negativos, o shr põe um zero no lugar do sinal. Para eles existe o sar,
+que repete o sinal:
+
+    mov rax, -8
+    sar rax, 1       ; rax = -4
+
+A quantidade é um número escrito ali ou o que estiver no cl. Nenhum outro
+registrador serve.
+
+O que sai pela ponta se perde. Existem também o rol e o ror, em que os bits
+que saem de um lado entram pelo outro.
+
+Onde se erra: esquecer que o shr traz junto tudo o que estava à esquerda.
+Quase sempre vem um and logo depois.

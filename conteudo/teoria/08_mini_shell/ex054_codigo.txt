@@ -1,0 +1,27 @@
+Um número, dois recados
+
+Um programa pode acabar de dois jeitos: saindo por conta própria ou sendo
+derrubado pelo Linux. Os dois cabem no mesmo número:
+
+    //  byte 1      byte 0
+    //  código      0         saiu sozinho, com este código
+    //  0           sinal     foi derrubado, por este sinal
+
+O sinal 11 é o de acesso a um endereço proibido, o famoso "segmentation
+fault". O 8 é o da divisão. O 2 é o do Ctrl+C.
+
+    mov rax, 0x0100
+    shr rax, 8       ; rax = 1
+
+O código 0 quer dizer sucesso porque só há um jeito de dar certo, e muitos
+de dar errado. O false é um programa que não faz nada além de sair com 1.
+Ele e o true existem para serem usados em scripts.
+
+O bash guarda o último código em $?, e o && e o if olham para ele. No bash,
+um programa derrubado aparece com 128 mais o número do sinal: 139 é 128 +
+11.
+
+O seu shell só mostra o código quando não é zero, para não encher a tela.
+
+Onde se erra: ler estado com um registrador de 64 bits. Ele tem 4 bytes, e
+os outros 4 viriam do que está ao lado.

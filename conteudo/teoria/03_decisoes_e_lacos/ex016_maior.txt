@@ -1,0 +1,27 @@
+Os nomes dos saltos
+
+As letras vêm do inglês: j de jump, saltar, seguido da condição.
+
+    // e    equal      igual
+    // g    greater    maior
+    // l    less       menor
+    // n    not        nega o que vem depois: jne, jng, jnl
+
+    mov rax, 7
+    cmp rax, 10
+    jl .menor        ; salta
+    mov rax, 0
+    .menor:
+
+Leia as duas linhas juntas: "compare rax com 10; se menor, vá para .menor".
+
+O jmp sozinho, sem condição, salta sempre.
+
+O processador adivinha para onde cada salto vai antes de saber a resposta, e
+já adianta o trabalho. Em um laço comum, ele acerta quase sempre. Quando
+erra, joga fora o que adiantou, e perde o tempo de dezenas de instruções. É
+por isso que percorrer uma lista ordenada pode ser mais rápido do que a
+mesma lista embaralhada.
+
+Onde se erra: trocar a ordem no cmp. O cmp rbx, rsi com jg pergunta se o rbx
+é o maior, e não o rsi.

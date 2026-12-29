@@ -1,0 +1,24 @@
+O cmp é uma subtração
+
+O cmp faz a conta do sub e joga o resultado fora. O que fica são as flags,
+bits que descrevem como foi a conta. O principal é o ZF, de zero flag:
+ligado quando deu zero, ou seja, quando os dois são iguais.
+
+    mov rax, 5
+    cmp rax, 5
+    je .iguais       ; salta
+    mov rax, 0
+    .iguais:
+
+O je só olha o ZF. Ele nem sabe quem foi comparado. Por isso quase toda
+conta serve no lugar do cmp: depois de um sub ou de um dec, o jz salta se
+deu zero. É a mesma instrução que o je, com outro nome.
+
+Um if vira o contrário do que se lê: para executar algo quando é igual,
+salta-se quando é diferente.
+
+O rótulo com ponto na frente pertence ao último rótulo sem ponto. Assim,
+cada parte do programa pode ter o seu .fim sem confusão.
+
+Onde se erra: pôr uma conta entre o cmp e o salto. Ela muda as flags, e o
+salto olha as dela. O mov não muda nenhuma.

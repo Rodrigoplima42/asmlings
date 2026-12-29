@@ -1,0 +1,26 @@
+A máscara
+
+O segundo número é chamado de máscara, porque tapa uma parte e deixa a outra
+à mostra:
+
+    //    1011 0110
+    //    0000 1111   a máscara
+    //    ---------
+    //    0000 0110
+
+Um uso comum é saber se um número é par. Em binário, o último bit vale 1, e
+todos os outros valem 2, 4, 8 e assim por diante. Só ele decide:
+
+    mov rax, 7
+    and rax, 1       ; rax = 1
+    mov rax, 10
+    and rax, 1       ; rax = 0
+
+É bem mais rápido que dividir por 2 e olhar o resto. Funciona para toda
+potência de dois: and com 7 dá o resto da divisão por 8.
+
+A tela, a rede e os arquivos usam muito isto, para guardar várias respostas
+de sim ou não em um número só. As permissões de um arquivo são assim.
+
+Onde se erra: esquecer o 0b. O número 1111 sem ele é mil cento e onze, e o
+NASM não tem como saber que você queria outra coisa.

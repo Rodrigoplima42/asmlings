@@ -1,0 +1,5 @@
+O segundo número precisa ter 1 nos quatro bits do fim e 0 no resto.
+~
+Esse número é 0b1111. A instrução tem a mesma forma do add.
+~
+A linha é and rbx, 0b1111

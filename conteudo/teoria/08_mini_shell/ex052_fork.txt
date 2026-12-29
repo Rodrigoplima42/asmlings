@@ -1,0 +1,26 @@
+Uma chamada que volta duas vezes
+
+O filho recebe uma cópia de tudo: memória, registradores e arquivos abertos.
+Dali em diante, cada um segue a sua vida, e o que um muda o outro não vê.
+
+    // antes        um processo
+    // fork
+    // o pai        rax = 8123    segue em frente
+    // o filho      rax = 0       segue em frente também
+
+Copiar tudo parece caro, mas o Linux é esperto: os dois dividem a mesma
+memória até que um deles escreva. Só então o pedaço mudado é copiado.
+
+O wait4 faz o pai dormir até o filho acabar. Sem ele, o próximo $ apareceria
+no meio da saída do programa. É o que acontece quando você põe um & no fim
+do comando.
+
+Um filho que acabou e que ninguém esperou fica na lista do sistema, sem
+rodar. O nome disso é processo zumbi.
+
+Todo processo do seu computador nasceu assim, de outro. O primeiro é criado
+pelo próprio Linux ao ligar.
+
+Onde se erra: esquecer a saída do filho. Ele voltaria ao laço do shell, e
+haveria dois shells lendo o mesmo teclado. Com um fork dentro de um laço, em
+instantes seriam milhares.

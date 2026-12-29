@@ -1,0 +1,28 @@
+Cortar sem copiar
+
+A função não copia nenhuma letra. Ela põe zeros na própria linha e anota
+onde cada pedaço começa:
+
+    //  antes     l  s     -  l
+    //  depois    l  s  0  -  l  0
+    //            ↑        ↑
+    //  palavras  1º       2º       0
+
+É rápido e não precisa de mais memória. O preço é estragar o texto original,
+que aqui ninguém vai usar de novo.
+
+A função que faz isso no C, a strtok, funciona do mesmo jeito.
+
+Esta lista é a mesma do exercício 44, vista do outro lado. Lá, o seu
+programa a recebia pronta. Agora é você quem a monta, e o Linux a entrega ao
+programa chamado.
+
+Os shells de verdade fazem bem mais nesta hora: entendem as aspas, trocam
+$HOME pelo valor e *.txt pelos nomes dos arquivos. Quando um programa recebe
+os nomes, o asterisco já não existe mais.
+
+O limite de 50 palavras está conferido no código. Sem isso, um comando
+comprido escreveria por cima do que vem depois da lista.
+
+Onde se erra: esquecer o 0 no fim da lista. O Linux continuaria lendo
+endereços até achar um inválido, e recusaria o comando inteiro.

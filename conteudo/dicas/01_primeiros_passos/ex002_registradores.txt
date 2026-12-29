@@ -1,0 +1,3 @@
+Compare a linha do rbx com a do rcx. Falta um sinal em uma delas.
+~
+O destino e o valor são separados por vírgula: mov rcx, 42

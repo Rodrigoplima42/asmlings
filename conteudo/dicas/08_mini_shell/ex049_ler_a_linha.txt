@@ -1,0 +1,6 @@
+É uma comparação de um byte da memória com um número, seguida de um salto.
+Você fez igual no exercício 29.
+~
+Sem um registrador na linha, é preciso escrever byte antes dos colchetes.
+~
+As linhas são cmp byte [linha + rbx], 10 e je .pronto

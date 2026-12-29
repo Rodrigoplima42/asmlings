@@ -1,0 +1,5 @@
+O salto pula a troca. Quando a troca não é necessária?
+~
+Ela não é necessária quando o rbx já é o maior.
+~
+Troque jl por jg.

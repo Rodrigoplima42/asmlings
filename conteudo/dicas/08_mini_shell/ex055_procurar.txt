@@ -1,0 +1,9 @@
+É um laço com um contador, que copia de [rdi + rcx] para [depois_da_barra +
+rcx]. Uma instrução não mexe em dois lugares da memória, então passe pelo
+al.
+~
+Copie primeiro e confira depois. Assim, o zero vai junto antes de o laço
+parar.
+~
+Zere o rcx e crie um rótulo .copia. Nele: mov al, [rdi + rcx], mov
+[depois_da_barra + rcx], al, inc rcx, cmp al, 0 e jne .copia

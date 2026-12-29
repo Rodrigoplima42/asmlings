@@ -1,0 +1,8 @@
+É um laço: confere o byte anterior, sai se for a barra, ou então diminui o
+rdi e repete.
+~
+Crie dois rótulos, um para a volta e outro para a saída. A barra entre aspas
+é '/'.
+~
+O laço é .volta:, cmp byte [rdi - 1], '/', je .achou, dec rdi, jmp .volta e,
+depois dele, .achou:

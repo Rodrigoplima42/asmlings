@@ -1,0 +1,5 @@
+Logo depois do syscall, a resposta dele ainda está em um registrador.
+~
+É o rax. Guarde-o antes que a próxima chamada passe por cima.
+~
+A linha é mov rbx, rax

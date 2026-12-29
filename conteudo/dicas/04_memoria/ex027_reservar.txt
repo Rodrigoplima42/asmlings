@@ -1,0 +1,6 @@
+É o mov do exercício 25, com o endereço do exercício 26.
+~
+O destino é [quadrados + rcx*8]. Aqui não precisa dizer o tamanho, porque o
+rax já diz.
+~
+A linha é mov [quadrados + rcx*8], rax

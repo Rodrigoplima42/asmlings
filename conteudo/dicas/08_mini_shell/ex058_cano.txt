@@ -1,0 +1,7 @@
+Olhe as três linhas logo acima do mov rdi, r12. O que falta é igual, com
+outra ponta e outro número.
+~
+A função ligar recebe a ponta no rdi e o número a ocupar no rsi. Cada ponta
+tem 4 bytes, então vai no edi.
+~
+As linhas são mov edi, [cano + 4], mov rsi, 1 e call ligar

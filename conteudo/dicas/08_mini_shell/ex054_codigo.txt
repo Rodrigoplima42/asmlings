@@ -1,0 +1,6 @@
+São dois passos: empurrar 8 bits para a direita e apagar o que sobrar acima
+do byte.
+~
+Depois do mov, use shr e and, os dois com o rdi.
+~
+As linhas que faltam são shr rdi, 8 e and rdi, 0xFF

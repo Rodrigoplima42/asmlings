@@ -1,0 +1,25 @@
+O programa que espera
+
+Um shell é um laço: mostra o convite, lê, faz e repete. Você usa um todo
+dia. O do Fedora e o do Ubuntu se chama bash.
+
+    // .outra:
+    //     mostra o convite
+    //     lê uma linha
+    //     faz o que ela pede
+    //     jmp .outra
+
+Do teclado, uma leitura já traz a linha inteira, porque o terminal só
+entrega depois do Enter. Mas os comandos também podem vir de um arquivo ou
+de outro programa, e aí uma leitura grande traria várias linhas de uma vez,
+inclusive as que eram para os programas chamados. Por isso os shells leem um
+byte por vez. É lento, mas ninguém digita tão rápido.
+
+Quando não há mais nada, a leitura devolve 0. No teclado, isso acontece com
+Ctrl+D em uma linha vazia. É por isso que Ctrl+D fecha o terminal.
+
+A função usa o rbx para contar, porque o syscall estraga o rcx. E, como
+manda o combinado, ela o guarda no começo e o devolve no fim.
+
+Onde se erra: deixar o Enter no fim do texto. O nome do programa passaria a
+ser "ls" com uma quebra de linha, e nada seria encontrado.

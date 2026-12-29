@@ -1,0 +1,3 @@
+Quatro bytes são 32 bits. Qual é o nome do rbx de 32 bits?
+~
+Troque rbx por ebx.

@@ -1,0 +1,3 @@
+Olhe a tabela: o que está em [rsp + 8]?
+~
+A primeira palavra depois do nome está 16 bytes acima do topo.

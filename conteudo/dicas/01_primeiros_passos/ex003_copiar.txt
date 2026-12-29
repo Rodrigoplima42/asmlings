@@ -1,0 +1,6 @@
+Aperte x para ver o que cada instrução mudou. A terceira está mudando o
+registrador errado.
+~
+Quem recebe vem primeiro. Aqui, quem deve receber é o rbx.
+~
+A linha certa é mov rbx, rcx

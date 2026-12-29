@@ -1,0 +1,5 @@
+Depois do char, no byte 0, qual é o próximo múltiplo de 4?
+~
+O preco ocupa do byte 4 ao 7. O estoque precisa de um múltiplo de 8.
+~
+As distâncias são 4 e 8.

@@ -1,0 +1,28 @@
+De quem é cada registrador
+
+O combinado divide os registradores em dois grupos:
+
+    // a função devolve como estavam:
+    //     rbx  rbp  rsp  r12  r13  r14  r15
+    // a função pode estragar:
+    //     rax  rcx  rdx  rsi  rdi  r8  r9  r10  r11
+
+Se todos fossem do primeiro grupo, cada função perderia tempo guardando o
+que ninguém ia usar. Se todos fossem do segundo, quem chama é que teria de
+guardar tudo.
+
+Daí sai um jeito de escolher. Um valor que precisa sobreviver a um call vai
+para o rbx ou para um do r12 ao r15. Um rascunho rápido usa o rcx ou o rdx.
+Esta função nem precisava do rbx: com o rax, ela seria mais curta e não
+teria nada a devolver.
+
+    mov rbx, 5
+    push rbx
+    mov rbx, 9
+    pop rbx          ; rbx = 5
+
+Quem chama precisa supor o pior sobre o segundo grupo. Mesmo que a função de
+hoje não mexa no rcx, a de amanhã pode mexer.
+
+Onde se erra: guardar no começo e ter dois ret, um deles sem o pop. O
+caminho mais raro é o que falha.

@@ -1,0 +1,6 @@
+Os dois processos vão executar as linhas que você escrever, cada um com o
+seu rax.
+~
+São uma comparação com 0 e um salto.
+~
+As linhas são cmp rax, 0 e je .filho

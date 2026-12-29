@@ -1,0 +1,6 @@
+É guardar um registrador em uma posição de uma lista, como no exercício 27,
+e somar 1 ao contador.
+~
+Cada endereço ocupa 8 bytes, então a posição é [palavras + rcx*8].
+~
+As linhas são mov [palavras + rcx*8], rsi e inc rcx

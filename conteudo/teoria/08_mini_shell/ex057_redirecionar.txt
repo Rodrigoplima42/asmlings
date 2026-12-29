@@ -1,0 +1,30 @@
+Trocar a tomada
+
+Cada processo tem uma tabela de arquivos abertos, e os números 0, 1 e 2 são
+só as primeiras linhas dela:
+
+    //          antes        depois do dup2(3, 1)
+    //  0       teclado      teclado
+    //  1       tela         lanche.txt
+    //  2       tela         tela
+    //  3       lanche.txt   lanche.txt
+
+O dup2 copia uma linha da tabela por cima de outra. Dali em diante, escrever
+no 1 é escrever no arquivo.
+
+Isso acontece no filho, depois do fork e antes do execve. A tabela do shell
+continua como estava, e o programa novo herda a trocada. É a hora de
+"arrumar a casa" de que falava o exercício 53.
+
+Repare que os erros continuam indo para a tela, porque o 2 não mudou. Para
+levá-los também, o bash tem o 2>.
+
+O arquivo é aberto pelo shell antes de o programa começar. Por isso sort
+nomes.txt > nomes.txt deixa o arquivo vazio: quando o sort vai ler, ele já
+foi esvaziado.
+
+O número 577 é o do exercício 43: escrever, criar e esvaziar. Trocando o
+esvaziar por acrescentar, seria o >>.
+
+Onde se erra: inverter o rdi e o rsi. O arquivo é que passaria a apontar
+para a tela.

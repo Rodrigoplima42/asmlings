@@ -1,0 +1,25 @@
+Repetir o sinal
+
+Um negativo tem o primeiro bit ligado. Para que -17 continue sendo -17 com o
+dobro do tamanho, todos os bits novos precisam ser iguais a ele. O cqo faz
+isso:
+
+    mov rax, -17
+    cqo               ; rdx = -1
+    mov rax, 17
+    cqo               ; rdx = 0
+
+É a mesma ideia do movsx, do exercício 5. O -1 é o número com todos os bits
+ligados.
+
+Com sinal ou sem, a soma e a subtração são iguais, mas a divisão não é. Por
+isso existem duas:
+
+    // div     sem sinal    zere o rdx antes
+    // idiv    com sinal    cqo antes
+
+O resto sai com o sinal do número dividido: -17 = 5 * -3 - 2. É assim também
+em C, Java e JavaScript. No Python, o resultado seria -4, com resto 3.
+
+Onde se erra: usar o cqo depois de pôr outro valor no rax. Ele olha o rax do
+momento, então vem logo antes do idiv.

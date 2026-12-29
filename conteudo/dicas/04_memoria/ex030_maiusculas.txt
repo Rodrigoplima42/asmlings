@@ -1,0 +1,7 @@
+São duas comparações, cada uma com o seu salto. O NASM aceita a letra entre
+aspas: cmp al, 'a'
+~
+Uma letra não tem sinal, então os saltos são o jb, de abaixo, e o ja, de
+acima.
+~
+As linhas são cmp al, 'a', jb .proxima, cmp al, 'z' e ja .proxima

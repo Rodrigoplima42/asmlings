@@ -1,0 +1,26 @@
+De onde vêm os comandos
+
+O ls, o cat e o echo não fazem parte do Linux nem do shell. São programas
+comuns, arquivos em uma pasta. Um comando novo é só um arquivo novo no lugar
+certo.
+
+O bash procura em várias pastas, listadas na variável PATH:
+
+    // PATH=/usr/local/bin:/usr/bin:/home/ana/bin
+
+Ele tenta uma por uma, na ordem, até o execve dar certo. O nosso só olha em
+/bin, que hoje, na maioria dos sistemas, é o mesmo lugar que /usr/bin.
+
+Com uma barra no nome, não há procura. É por isso que um programa da pasta
+atual se chama com ./programa: o ponto é a própria pasta, e a barra avisa
+que o caminho já está completo.
+
+A pasta atual fica fora do PATH de propósito. Se não ficasse, alguém poderia
+deixar um programa chamado ls em uma pasta qualquer e esperar que você
+entrasse nela.
+
+O laço de cópia é o strcpy do C, inclusive no perigo: ele não pergunta se
+cabe. Aqui cabe sempre, porque o lugar é do tamanho da maior linha possível.
+
+Onde se erra: parar antes de copiar o zero. O nome novo ficaria colado no
+resto de um nome antigo e mais comprido.

@@ -1,0 +1,6 @@
+A letra '0' vale 48, a '1' vale 49 e assim por diante. Quanto falta somar ao
+6 para chegar à letra '6'?
+~
+Some a letra '0', que é a primeira da sequência.
+~
+A linha é add dl, '0'

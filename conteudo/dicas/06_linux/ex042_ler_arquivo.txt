@@ -1,0 +1,5 @@
+O primeiro TODO são duas linhas, e o segundo, uma.
+~
+No primeiro, compare o rax com 0. No segundo, o salto não tem condição.
+~
+As linhas são cmp rax, 0 e je .acabou no primeiro, e jmp .ler no segundo.

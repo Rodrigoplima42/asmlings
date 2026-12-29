@@ -1,0 +1,23 @@
+O que é Assembly
+
+O processador não entende C, Python nem Java. Ele entende bytes: um número
+quer dizer "some", outro quer dizer "salte". Assembly é esse mesmo conteúdo
+em palavras, uma linha para cada instrução.
+
+    add rax, 5     →     48 83 c0 05
+
+Tudo o que roda no seu computador acaba virando isto. Aqui não há variáveis,
+if, listas nem textos prontos: você vai ver como cada um é feito.
+
+Quase ninguém escreve um programa inteiro assim. Mas saber ler ajuda a entender
+por que um programa cai, o que é um ponteiro, por que um código é mais rápido
+que outro e como funcionam as falhas de segurança.
+
+Cada tipo de processador tem o seu Assembly. Este curso é do x64, também
+chamado de x86-64, o da Intel e da AMD, no Linux, com o NASM.
+
+São 48 exercícios curtos e um projeto no fim: um shell que roda programas de
+verdade. Não precisa saber nada de Assembly para começar.
+
+Duas teclas vão ajudar muito: x mostra o programa em câmera lenta, com o que
+cada instrução mudou, e b mostra os bytes de cada linha.

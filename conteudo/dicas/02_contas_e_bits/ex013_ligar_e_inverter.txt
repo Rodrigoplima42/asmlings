@@ -1,0 +1,5 @@
+Na primeira parte, basta trocar o add pela instrução que liga bits.
+~
+Na segunda, o bit de executar vale 1, então o número do xor é 1.
+~
+As linhas são or rbx, 2 e xor rcx, 1

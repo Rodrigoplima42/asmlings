@@ -1,0 +1,29 @@
+Um arquivo que é um programa
+
+Um script é só um texto com comandos, um por linha. O shell o lê como leria
+o teclado, porque para ele a entrada é um número, e não importa o que está
+por trás. A mesma troca que serviu para o > serve aqui.
+
+Na primeira linha de muitos scripts há isto:
+
+    // #!/bin/bash
+
+Quando o Linux vai executar um arquivo e ele começa com #!, roda o programa
+indicado e lhe passa o nome do arquivo. É exatamente o que o seu shell
+acabou de aprender a receber. Para o próprio shell, a linha é um comentário.
+
+Você tem agora um shell de verdade, em umas 400 linhas, sem nenhuma
+biblioteca. O programa pronto tem poucos KB. O do bash tem mais de 1 MB.
+
+Algumas coisas que ele ainda não faz:
+
+- entender aspas, para uma palavra ter espaços;
+- trocar $HOME pelo valor e *.txt pelos nomes dos arquivos;
+- continuar vivo depois de um Ctrl+C;
+- voltar ao comando anterior com a seta.
+
+Cada uma é uma função a mais. O arquivo é seu, e agora você sabe ler todas
+as linhas dele.
+
+Onde se erra: parar por aqui. Abra o shell com a tecla u, use-o um pouco e
+escolha uma da lista.

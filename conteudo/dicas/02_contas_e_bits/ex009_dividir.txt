@@ -1,0 +1,3 @@
+O rdx precisa valer 0 na hora do div.
+~
+Uma linha com mov resolve: mov rdx, 0

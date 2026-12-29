@@ -1,0 +1,29 @@
+Três perguntas para dois bits
+
+    //  a  b    and  or  xor
+    //  0  0     0    0    0
+    //  0  1     0    1    1
+    //  1  0     0    1    1
+    //  1  1     1    1    0
+
+Cada um tem o seu uso: o and apaga, o or liga e o xor inverte. O xor também
+responde se dois bits são diferentes.
+
+Inverter duas vezes volta ao começo. É a base de muita criptografia:
+
+    mov rax, 72
+    xor rax, 99      ; rax = 43
+    xor rax, 99      ; rax = 72
+
+Nas letras, a maiúscula e a minúscula só diferem no bit que vale 32. O A é
+65 e o a é 97:
+
+    mov al, 'a'
+    xor al, 32       ; al = 65
+
+Para o NASM, uma letra entre aspas é o número dela.
+
+Existe ainda o not, que inverte todos os bits de uma vez.
+
+Onde se erra: usar o xor para ligar um bit. Ele só liga se estava desligado.
+Se já estava ligado, ele o apaga.

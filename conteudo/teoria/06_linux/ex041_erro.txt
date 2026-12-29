@@ -1,0 +1,32 @@
+Um número para cada problema
+
+O valor negativo diz qual foi o erro. Tirando o sinal, é um código que vale
+para todo o Linux:
+
+    // -2     não existe
+    // -9     este arquivo não está aberto
+    // -13    sem permissão
+    // -17    já existe
+
+Em outras linguagens, um erro interrompe o programa ou vira uma exceção.
+Aqui, nada acontece: a resposta está no rax, e só. Quem não olha segue em
+frente com um número de arquivo que é -2, e o problema aparece longe de onde
+nasceu.
+
+O jl serve, e o js também: ele salta quando a última conta deu negativo.
+
+    mov rax, -2
+    test rax, rax
+    js .falhou       ; salta
+    mov rax, 0
+    .falhou:
+
+No fim, o rdi da saída é a palavra do programa para quem o chamou. Zero é
+sucesso, e de 1 a 255 é algum problema. No terminal, dá para ver o último
+com echo $?, e é com ele que o && decide se continua.
+
+As mensagens de erro costumam ir para a saída 2, e não para a 1. Assim, quem
+guarda o resultado em um arquivo ainda vê o aviso na tela.
+
+Onde se erra: conferir só se é diferente de zero. Um arquivo aberto com
+sucesso também é diferente de zero.

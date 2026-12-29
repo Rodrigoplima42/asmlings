@@ -1,0 +1,25 @@
+A conta dentro dos colchetes
+
+O processador sabe calcular um endereço assim, sem gastar outra instrução:
+
+    // [ número + registrador + registrador * 1, 2, 4 ou 8 ]
+
+Os quatro multiplicadores são os quatro tamanhos de número. Para uma lista
+feita com dd, o certo é 4:
+
+    section .data
+        notas dd 7, 9, 10
+    section .text
+        mov rcx, 2
+        mov eax, [notas + rcx*4]    ; rax = 10
+        mov ebx, [notas + 4]        ; rbx = 9
+
+É por isso que, em tantas linguagens, a primeira posição de uma lista é a 0:
+ela diz quantos itens pular a partir do começo.
+
+A lista não sabe o próprio tamanho. O 4 do cmp está escrito à mão, e se
+alguém acrescentar um preço, ele precisa mudar também. O equ do exercício 6
+resolve isso: a distância em bytes, dividida por 8, é a quantidade.
+
+Onde se erra: passar do fim. Não há ninguém conferindo. O programa lê o que
+estiver depois, e só cai se for tão longe que saia da memória dele.

@@ -1,0 +1,6 @@
+O número do arquivo está no rax, mas o rax também precisa receber o 33.
+Cuide da ordem.
+~
+Primeiro leve o rax para o rdi. A tela é a saída 1.
+~
+As linhas são mov rdi, rax, mov rsi, 1, mov rax, 33 e syscall

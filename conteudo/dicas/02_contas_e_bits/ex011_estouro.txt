@@ -1,0 +1,4 @@
+Os nomes de 64 bits do bl e do cl são rbx e rcx.
+~
+Troque nas três linhas. Se mudar só a última, o que havia no resto dos
+registradores entra na conta.
