@@ -33,6 +33,8 @@ nenhuma biblioteca.
 | 45 a 48 | Assembly e C no mesmo programa |
 | 49 a 60 | **Projeto: um mini shell**, montado peça por peça |
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-assembly-x64.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## O que instalar
 
 - NASM 2.16 ou mais novo, que transforma o Assembly em programa
